@@ -4,12 +4,12 @@
 // f:{eul,wil,ren,tom,fid,nel} = confianza · T = tensión · D = días
 
 export const GENTE = {
-  eul: { n: 'Eulalia Ccori', r: 'Presidenta de la comunidad' },
-  wil: { n: 'Wilmer Ccori', r: 'Líder de los jóvenes' },
-  ren: { n: 'Renata Salcedo', r: 'Relaciones comunitarias, Minera Altaluz' },
-  tom: { n: 'Tomás Arce', r: 'Técnico de la autoridad del agua' },
-  fid: { n: 'Fidel Rosas', r: 'Alcalde' },
-  nel: { n: 'Nelly Paucar', r: 'Dueña de la bodega' }
+  eul: { n: 'Eulalia Ccori', r: 'Presidenta de la comunidad', e: 'Pide que el agua vuelva antes de la siembra.' },
+  wil: { n: 'Wilmer Ccori', r: 'Líder de los jóvenes', e: 'Pide que la mina se vaya. Ya no cree en promesas.' },
+  ren: { n: 'Renata Salcedo', r: 'Relaciones comunitarias, Minera Altaluz', e: 'Pide que no haya bloqueo antes de conversar.' },
+  tom: { n: 'Tomás Arce', r: 'Técnico de la autoridad del agua', e: 'Pide un pedido formal para ir a medir.' },
+  fid: { n: 'Fidel Rosas', r: 'Alcalde', e: 'Pide firmar algo rápido.' },
+  nel: { n: 'Nelly Paucar', r: 'Dueña de la bodega', e: 'Pide que nadie cierre la vía.' }
 };
 
 export const EXTRAS = {
@@ -26,12 +26,12 @@ export const FRENTES = {
 };
 
 export const PISTAS = {
-  grietas: { n: 'El canal pierde agua', d: 'Tiene grietas y nadie lo repara hace dos años.' },
-  bombeo: { n: 'La mina cambió su bombeo', d: 'Saca más agua desde hace tres semanas y no avisó.' },
-  lluvia: { n: 'Llovió menos', d: 'Cayó un tercio menos de lluvia que otros años.' },
-  acta: { n: 'El acta olvidada', d: 'De ocho promesas de hace cuatro años, se cumplieron dos.' },
-  bodega: { n: 'Lo que cuesta un bloqueo', d: 'El último duró nueve días y golpeó a quien nadie consultó.' },
-  asamblea: { n: 'Quién decide', d: 'Eulalia no puede firmar sola: decide la asamblea.' }
+  grietas: { n: 'El canal pierde agua', d: 'Tiene grietas y nadie lo repara hace dos años.', x: 'Nadie propuso reparar el canal.' },
+  bombeo: { n: 'La mina cambió su bombeo', d: 'Saca más agua desde hace tres semanas y no avisó.', x: 'Nadie propuso regular el bombeo.' },
+  lluvia: { n: 'Llovió menos', d: 'Cayó un tercio menos de lluvia que otros años.', x: 'Nadie propuso turnos de riego para una temporada seca.' },
+  acta: { n: 'El acta olvidada', d: 'De ocho promesas de hace cuatro años, se cumplieron dos.', x: 'Nadie recordó en la mesa que ya hubo promesas sin cumplir.' },
+  bodega: { n: 'Lo que cuesta un bloqueo', d: 'El último duró nueve días y golpeó a quien nadie consultó.', x: 'Nadie propuso mantener la vía abierta mientras se conversaba.' },
+  asamblea: { n: 'Quién decide', d: 'Eulalia no puede firmar sola: decide la asamblea.', x: 'No supiste que el acta debía pasar por la asamblea.' }
 };
 
 export const LUGARES = {
@@ -44,12 +44,12 @@ export const LUGARES = {
 };
 
 export const COMPROMISOS = {
-  bombeo: { n: 'Regular el bombeo en época de siembra y avisar cada cambio', q: 'Mina', causa: 1 },
-  canal: { n: 'Reparar el canal: la comunidad pone faena; el municipio, materiales', q: 'Comunidad y municipio', causa: 1 },
-  turnos: { n: 'Turnos de riego para una temporada con poca lluvia', q: 'Comunidad y autoridad del agua', causa: 1 },
-  veedores: { n: 'Medir el agua juntos, con jóvenes de la comunidad', q: 'Todos', causa: 0 },
-  paso: { n: 'Vía abierta mientras se dialogue', q: 'Comunidad', causa: 0 },
-  comite: { n: 'Crear un comité para seguir conversando', q: 'Sin definir', causa: 0 },
+  bombeo: { n: 'Regular el bombeo en época de siembra y avisar cada cambio', q: 'Mina', causa: 1, abre: 'que la mina cambió su bombeo' },
+  canal: { n: 'Reparar el canal: la comunidad pone faena; el municipio, materiales', q: 'Comunidad y municipio', causa: 1, abre: 'que el canal tiene grietas' },
+  turnos: { n: 'Turnos de riego para una temporada con poca lluvia', q: 'Comunidad y autoridad del agua', causa: 1, abre: 'que llovió menos' },
+  veedores: { n: 'Medir el agua juntos, con jóvenes de la comunidad', q: 'Todos', causa: 0, abre: 'qué quieren los jóvenes, o medir el agua juntos' },
+  paso: { n: 'Vía abierta mientras se dialogue', q: 'Comunidad', causa: 0, abre: 'lo que cuesta un bloqueo' },
+  comite: { n: 'Crear un comité para seguir conversando', q: 'Un representante de cada parte', causa: 0 },
   viveres: { n: 'La mina entrega víveres y pinta la escuela', q: 'Mina', causa: 0 }
 };
 
@@ -60,12 +60,16 @@ export const FINALES = {
   crisis: { n: 'Crisis', t: 'La vía quedó cerrada de noche. La radio habla de personas heridas. Nadie quería llegar aquí.' }
 };
 
+// opciones que ayudan: sirven para separar «lo que ayudó» de «lo que pesó en contra»
+const AYUDA = { llamada: 'tod', piedras: 'ir', detenidos: 'ver', heridos: 'tod', reserva: 'ella', medir: 'jun', acta: 'pre', nelly: 'inv', asamblea: 'cla', apertura: 'reg', firma: 'det asa', segunda: 'lluvia grietas bombeo', negativa: 'dec' };
+const NUM = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
+
 class Estallido extends Error {}
 
 export async function historia(g) {
   const s = g.s = {
     T: 42, D: 10, c: { eul: 50, wil: 40, ren: 50, tom: 55, fid: 55, nel: 45 },
-    pistas: [], visitas: [], fl: {}, pactos: [], seg: [], buenas: 0, log: [], final: null, causa: ''
+    pistas: [], visitas: [], fl: {}, pactos: [], seg: [], buenas: 0, pasados: 0, fallas: 0, log: [], porque: [], final: null, causa: ''
   };
   let mesaAbierta = false;
   const lim = v => Math.max(0, Math.min(100, v));
@@ -74,7 +78,7 @@ export async function historia(g) {
     const d = {};
     for (const k in f) {
       if (k === 'T') { s.T = Math.min(s.enMarcha ? 92 : 100, lim(s.T + f.T)); d.T = f.T; }
-      else if (k === 'D') { s.D += f.D; d.D = f.D; }
+      else if (k === 'D') { s.D += f.D; if (f.D < 0) s.pasados -= f.D; d.D = f.D; }
       else { s.c[k] = lim(s.c[k] + f[k]); d[k] = f[k]; }
     }
     const sinDias = s.D < 0;
@@ -91,20 +95,24 @@ export async function historia(g) {
     // las opciones que piden más días de los que quedan no aparecen
     const vis = ops.filter(o => o.si !== false && !(o.f?.D < 0 && s.D + o.f.D < 0));
     const o = vis[await g.elige(id, preg, vis)];
-    if (o.m) s.log.push({ ...o.m, id });
+    if (o.m) s.log.push({ ...o.m, id, bien: (AYUDA[id] || '').split(' ').includes(o.k) });
     fx(o.f);
     return o.k;
   };
 
-  /* La protesta. Basada en los lineamientos de la Defensoría para protestas sociales (RA 0002-2025/DP-PAD). */
+  /* La protesta. Basada en los lineamientos de la Defensoría para protestas y en su directiva de gestión integral de conflictos (RA 0061-2026/DP-PAD). */
   const protesta = async () => {
-    s.enMarcha = true; s.fallas = 0;
-    const falla = v => { if (v) s.fallas++; };
+    s.enMarcha = true;
+    const falla = async (v, ultima) => {
+      if (!v) return;
+      s.fallas++;
+      if (s.fallas === 2) await nar('Empieza a repetirse una frase: «Nadie nos está cuidando».' + (ultima ? '' : ' Un error más hoy, y esto puede estallar.'));
+    };
     const dura = s.T >= 62;
     await g.fase(3, 'La protesta', 'Protestar en paz es un derecho. Te toca cuidar los derechos de todos, no dirigir a nadie.');
     g.mundo({ hora: 'dia', gente: .9, bloqueo: dura ? .6 : .35, policia: 1 });
     g.cam('via');
-    await di('wil', dura ? 'La asamblea lo decidió: hoy cerramos la vía por unas horas.' : 'Hoy marchamos en orden, y sin cerrar el paso. Que nos vean.', dura ? 'mal' : 'normal');
+    await di('wil', dura ? 'Ya no esperamos a que venza el plazo. Hoy cerramos la vía por unas horas.' : 'Todavía hay plazo, así que esto no es el bloqueo. Hoy solo marchamos, para que nos vean.', dura ? 'mal' : 'normal');
     const van = await g.varios('equipos', 'Tienes tres equipos de dos personas, que no deben separarse. ¿Dónde los ubicas?', Object.keys(FRENTES), 3, FRENTES);
     const va = f => van.includes(f);
     g.cam('via');
@@ -121,7 +129,7 @@ export async function historia(g) {
         { k: 'vid', t: 'Graba y publica el video al instante', f: { wil: 3, ren: -5, T: 9 },
           m: { p: 3, h: 'Publicaste un video sin verificar ni explicar', e: 'Cada lado lo usó para culpar al otro.', a: 'Una imagen ayuda cuando está verificada y se explica qué muestra.' } }
       ]);
-      falla(r === 'vid');
+      await falla(r === 'vid');
       if (r === 'med') await nar('Una compañera recibe un golpe. El equipo se retira. Ya nadie observa.');
       else if (r === 'cui') await nar('La señora sale por el costado. Detrás de ella salen otras cuatro familias.');
     } else { await nar('Nadie de tu equipo estaba en la calle. Ahora hay dos versiones de cómo empezó todo.'); fx({ T: 5 }); }
@@ -144,7 +152,7 @@ export async function historia(g) {
         { k: 'exi', t: '«Suéltelos a todos ahora mismo.»', f: { wil: 5, T: 4 },
           m: { p: 3, h: 'Exigiste liberar a todos', e: 'No podías ordenarlo. Perdiste una hora y nadie revisó cómo estaban.', a: 'Sí podías comprobar el trato, el abogado, la llamada a la familia, el agua y la comida.' } }
       ]);
-      falla(r !== 'ver');
+      await falla(r !== 'ver');
       if (r === 'ver') {
         await nar('Los otros tres están en la comisaría del distrito vecino. Uno tiene 16 años. Pides que tengan abogado, agua, comida y una llamada a casa.');
         await di('pol', 'No los habían anotado aquí. Ya lo corregí. Gracias por insistir.', 'normal');
@@ -152,7 +160,7 @@ export async function historia(g) {
       else await di('wil', '¿Y los otros tres? ¿No existen?', 'mal');
     } else {
       await di('eul', 'Faltan tres jóvenes y no figuran en ninguna lista. ¿Nadie de ustedes fue a la comisaría?', 'mal');
-      falla(true);
+      await falla(true);
       fx({ eul: -6, wil: -8, T: 9 });
       s.log.push({ id: 'sincomisaria', p: 4, h: 'No enviaste a nadie a la comisaría', e: 'Tres jóvenes no figuraban en ninguna lista, y nadie pudo explicar por qué.', a: 'Un equipo allí habría revisado el registro y avisado a las familias.' });
     }
@@ -168,12 +176,12 @@ export async function historia(g) {
         { k: 'nom', t: 'Das los nombres a la prensa para frenar los rumores', f: { eul: -8, T: 5 },
           m: { p: 3, h: 'Diste los nombres de los heridos a la prensa', e: 'Una madre se enteró por la radio.', a: 'Primero se avisa a las familias. A la prensa le basta un dato comprobado.' } }
       ]);
-      falla(r !== 'tod');
+      await falla(r !== 'tod');
       if (r === 'tod') await di('sal', 'En una hora llega una caja con insumos. Y gracias por preguntar por los nueve.', 'bien');
     } else {
       g.cam('salud');
       await nar('Corre un audio: «Hay un muerto». No es cierto, pero no enviaste a nadie al centro de salud y no puedes aclararlo.');
-      falla(true);
+      await falla(true);
       fx({ T: 10, eul: -4 });
       s.log.push({ id: 'sinsalud', p: 4, h: 'No enviaste a nadie al centro de salud', e: 'Un rumor sobre un fallecido creció durante horas.', a: 'Un equipo allí habría podido desmentirlo con datos.' });
     }
@@ -187,7 +195,7 @@ export async function historia(g) {
         { k: 'ent', t: 'Dar una entrevista con lo que crees que pasó', f: { ren: -5, wil: -4, T: 9 },
           m: { p: 3, h: 'Declaraste sin tener los hechos confirmados', e: 'Tu versión salió en la radio, y a la hora ya no era cierta.', a: 'Una sola vocería, con datos verificados, evita sumar un rumor más.' } }
       ]);
-      falla(r === 'ent');
+      await falla(r === 'ent');
       await nar({ pol: 'La ambulancia pasa. Y ahora sabes qué se ordenó y quién está a cargo.', sub: 'Tres oficinas que no se hablaban comparten ahora un solo chat.', fis: 'Una fiscal viene en camino. Lo que pasó hoy quedará investigado.', ent: 'Una hora después, el capitán y Wilmer te desmienten. Los dos.' }[r]);
     } else { await nar('Policía, salud y municipio trabajan cada uno por su lado. La ambulancia da una vuelta de cuarenta minutos.'); fx({ T: 4, nel: -4 }); }
 
@@ -199,7 +207,7 @@ export async function historia(g) {
         m: { p: 3, h: 'Informaste cifras sin comprobar', e: 'A la mañana siguiente tuviste que corregirlas, y ya nadie sabía a quién creerle.', a: 'Decir «esto lo sé, esto aún no» también es informar.' } },
       { k: 'nad', t: 'Nada, hasta tener todo', f: { T: 5 } }
     ]);
-    falla(c === 'red');
+    await falla(c === 'red', true);
     if (s.fallas >= 3) {
       await di('wil', 'Hoy nadie nos cuidó. Mañana ya no marchamos: cerramos todo.', 'mal');
       s.causa = 'tension'; s.T = 100; g.cambio({ T: 8 }); throw new Estallido();
@@ -216,6 +224,8 @@ export async function historia(g) {
     await g.fase(1, 'Alerta', 'Algo pasa en Ankaruma. Todavía no sabes qué.');
     g.mundo({ hora: 'amanecer', agua: .3, verde: .25, gente: 0 });
     g.cam('general');
+    await nar('Trabajas en la Defensoría del Pueblo. Es la institución que defiende los derechos de las personas y supervisa que el Estado cumpla su deber.');
+    await nar('Eres comisionad@ y gestionas conflictos sociales: vas al lugar, escuchas a todos, compruebas qué pasa y ayudas a dialogar. No das órdenes ni pones multas.');
     await nar('5:40 de la mañana. Tu celular vibra tres veces.');
     g.cam('canal');
     await di('eul', 'El canal amaneció casi seco. En dos semanas sembramos. La asamblea ha dado diez días. Después, cerramos la vía.', 'mal');
@@ -223,7 +233,7 @@ export async function historia(g) {
     await di('ren', 'Nosotros no hemos tocado ese canal. Si bloquean, no hay conversación.', 'normal');
     g.cam('pueblo');
     await di('fid', '¡Comisionad@! Venga hoy y que firmen algo. Yo llevo a la prensa.', 'bien');
-    await nar('Tres versiones y ninguna completa. Tú no das órdenes ni pones multas. Puedes escuchar, verificar, convencer y reunir a la gente.');
+    await nar('Tres versiones y ninguna completa. Te toca averiguar qué pasa antes de que se cumplan los diez días.');
 
     let k = await elige('llamada', '¿A quién llamas primero? Los demás se van a enterar.', [
       { k: 'eul', t: 'A Eulalia, la presidenta', f: { eul: 8, ren: -4 } },
@@ -237,6 +247,7 @@ export async function historia(g) {
     else if (k === 'fid') await di('wil', 'El alcalde ya está publicando que usted es su amigo.', 'mal');
     else await di('wil', 'A todos nos llegó lo mismo. Por lo menos eso.', 'normal');
 
+    await g.guia('caras');
     g.cam('comunidad');
     await di('eul', 'Una pregunta antes de que venga. ¿Usted de qué lado está?', 'normal');
     k = await elige('lado', '¿Qué le respondes?', [
@@ -260,10 +271,14 @@ export async function historia(g) {
     else if (k === 'neg') await di('wil', '¿Y cómo sabe que es falso, si todavía no llega?', 'mal');
     else await di('tom', 'Gracias por no dar por cierto lo que nadie ha medido.', 'bien');
 
+    await g.guia('tension');
+
     /* ---------- 2. SUPERVISIÓN ---------- */
     await g.fase(2, 'Supervisión', 'Seis lugares, tiempo para cuatro. Lo que no veas ahora te faltará en la mesa.');
     g.mundo({ hora: 'dia', gente: .15 });
     fx({ D: -1 });
+    await g.guia('dias');
+    await nar('Para que un acuerdo dure, la mesa tendrá que explicar por qué falta agua. Y casi nunca hay una sola razón.');
     const visita = {
       canal: async () => {
         g.mundo({ hora: 'dia' });
@@ -316,6 +331,7 @@ export async function historia(g) {
             m: { p: 2, h: 'El técnico midió en la camioneta de la mina', e: 'El dato era correcto, pero la comunidad no le creyó.', a: 'Un dato solo sirve si ambas partes confían en cómo se obtuvo.' } },
           { k: 'esp', t: 'Que espere su turno y sus viáticos', f: { tom: -6, T: 5 } }
         ]);
+        if (r !== 'esp') { s.fl.muestra = 1; await di('tom', 'Sobre el audio del veneno: tomé una muestra. Lo que medí en el campo sale normal, pero falta el laboratorio. Hasta entonces, eso es todo lo que puedo decir.', 'normal'); }
         if (r === 'jun') { s.fl.medicion = 1; await di('wil', 'Yo voy. Quiero ver los números con mis propios ojos.', 'normal'); }
         else if (r === 'min') await di('wil', '¿Lo llevó la mina? Entonces ya sabemos qué va a decir.', 'mal');
         else await di('tom', 'Mi turno es en marzo, comisionad@.', 'mal');
@@ -382,7 +398,7 @@ export async function historia(g) {
         g.mundo({ hora: 'tarde', bloqueo: .35, gente: .35 });
         g.cam('via');
         await nar('Al volver ves piedras apiladas junto a la vía. No cierran el paso. Todavía.');
-        await di('wil', 'Es un aviso. Van cinco días y seguimos igual.', 'mal');
+        await di('wil', `Es un aviso. Van ${NUM[s.pasados] || s.pasados} días y seguimos igual.`, 'mal');
         const r = await elige('piedras', '¿Qué haces?', [
           { k: 'ir', t: 'Te sientas con los jóvenes y les cuentas qué has comprobado', f: { wil: 9, T: -10, D: -1 },
             m: { p: 2, h: 'Te sentaste con los jóvenes junto a la vía', e: 'Gastaste un día, pero supieron que algo avanzaba.', a: 'El silencio también sube la tensión: quien no sabe nada imagina lo peor.' } },
@@ -456,6 +472,13 @@ export async function historia(g) {
       fx({ eul: -10, wil: -12, T: 10 });
     }
 
+    if (s.fl.muestra) {
+      await nar('Llega el resultado del laboratorio: el agua no está envenenada. El audio era falso.');
+      fx({ T: -3, ren: 2 }); s.fl.aclarado = 1;
+    } else {
+      await nar('Alguien pregunta por el audio del veneno. Nadie midió el agua, así que nadie puede decir sí ni no. Acuerdan tomar una muestra.');
+      fx({ T: 2 });
+    }
     await nar('Llega la pregunta central: ¿por qué falta agua?');
     let sabido = 0;
     if (tiene('lluvia')) {
@@ -495,12 +518,36 @@ export async function historia(g) {
         if (k === 'cal') s.fl.oculta = 1;
         else if (k === 'dec') { bombeoDicho = true; await di('ren', 'Se lo dije en reserva.', 'mal'); }
         else if (s.c.ren >= 52) { bombeoDicho = true; await di('ren', 'Bien. Prefiero decirlo yo: cambiamos el bombeo y no avisamos.', 'normal'); }
-        else { s.fl.oculta = 1; await di('ren', 'No estoy autorizada. Lo siento.', 'mal'); }
+        else {
+          await di('ren', 'No estoy autorizada. Lo siento.', 'mal');
+          k = await elige('negativa', 'Lo intentaste y ella no puede. La mesa espera.', [
+            { k: 'dec', t: 'Le avisas que lo contarás tú, sin culparla a ella', f: { wil: 8, eul: 6, ren: -9, T: 5 },
+              m: { p: 4, h: 'Contaste lo del bombeo después de avisarle a Renata', e: 'No le gustó, pero supo antes que nadie lo que ibas a decir.', a: 'Seguir callando habría roto la confianza de todos más adelante.' } },
+            { k: 'cal', t: 'Sigues sin decirlo: te lo contó en reserva', f: { ren: 4 },
+              m: { p: 5, h: 'Callaste lo que sabías del bombeo', e: 'Alguien lo descubrió meses después. Entonces te perdieron la confianza a ti.', a: 'Podías contarlo tú, avisándole antes a Renata.' } }
+          ]);
+          if (k === 'dec') { bombeoDicho = true; await di('ren', 'Preferiría que no. Pero gracias por decírmelo antes.', 'normal'); }
+          else s.fl.oculta = 1;
+        }
       }
       if (bombeoDicho) sabido++;
     }
+    const faltan = ['lluvia', 'grietas', 'bombeo'].filter(p => !tiene(p));
+    if (faltan.length && s.D > 0) {
+      await di('tom', 'Con lo que se ha dicho no alcanza para explicar cuánta agua falta. Hay algo más.', 'normal');
+      const M = (h, e) => ({ p: 3, h, e, a: 'Averiguarlo durante la supervisión habría costado menos, y la mesa habría llegado más tranquila.' });
+      k = await elige('segunda', 'Puedes detener la mesa un día y averiguar una sola cosa más.', [
+        { k: 'lluvia', si: faltan.includes('lluvia'), t: 'Revisar con Tomás el registro de lluvias', f: { D: -1, T: 4 }, m: M('Detuviste la mesa para revisar las lluvias', 'Se supo que llovió menos y se pudo hablar de turnos de riego.') },
+        { k: 'grietas', si: faltan.includes('grietas'), t: 'Recorrer el canal con todos', f: { D: -1, T: 4, eul: -4 }, m: M('Detuviste la mesa para recorrer el canal', 'Aparecieron las grietas y se pudo hablar de repararlo.') },
+        { k: 'bombeo', si: faltan.includes('bombeo') && s.c.ren >= 45, t: 'Pedir a la mina su cuaderno de bombeo', f: { D: -1, T: 4, ren: -4 }, m: M('Detuviste la mesa para ver el cuaderno de bombeo', 'Se supo que la mina sacaba más agua y se pudo hablar de regularlo.') },
+        { k: 'no', t: 'Seguir con lo que hay', f: {} }
+      ]);
+      if (k === 'lluvia') { await pista('lluvia'); await di('tom', 'Un tercio menos de lluvia que otros años. Eso explica una parte.', 'normal'); sabido++; }
+      else if (k === 'grietas') { await pista('grietas'); await di('eul', 'Sí, el canal tiene grietas. Hace dos años que no lo reparamos. Me hubiera gustado contarlo de otra manera.', 'mal'); sabido++; }
+      else if (k === 'bombeo') { await pista('bombeo'); await di('ren', 'Aumentamos el bombeo hace tres semanas y no avisamos. Debimos decirlo antes.', 'mal'); bombeoDicho = true; sabido++; }
+    }
     if (sabido < 3) {
-      await nar(sabido === 0 ? 'Nadie puede explicar por qué falta agua. Cada uno repite su versión.' : 'Se explica una parte. Algo no cuadra, y todos lo notan. No llegaste a averiguarlo.');
+      await nar(sabido === 0 ? 'Nadie puede explicar por qué falta agua. Cada uno repite su versión.' : 'Se explica una parte. Algo no cuadra, y todos lo notan.');
       fx({ T: (3 - sabido) * 4 });
     } else await nar('Tres causas, tres responsables. Por primera vez, nadie busca un solo culpable.');
     if (conNel) await di('nel', 'Mientras ustedes conversan, la vía sigue abierta, ¿no? Eso también anótenlo.', 'normal');
@@ -510,11 +557,12 @@ export async function historia(g) {
       bombeo: bombeoDicho, canal: tiene('grietas') && !s.fl.callaCanal, turnos: tiene('lluvia'),
       veedores: s.fl.veedores || s.fl.medicion, paso: tiene('bodega'), comite: true, viveres: true
     })[p]);
-    s.pactos = await g.varios('pactos', 'La sesión alcanza para tres compromisos. ¿Cuáles ayudas a construir?', disp, 3, COMPROMISOS);
+    s.pactos = await g.varios('pactos', 'La sesión alcanza para tres compromisos. ¿Cuáles ayudas a construir?', disp, 3, COMPROMISOS,
+      Object.keys(COMPROMISOS).filter(p => !disp.includes(p)));
     const quedan = disp.filter(p => !s.pactos.includes(p));
     if (quedan.length && s.D > 0) {
       k = await elige('cuarto', 'Queda una propuesta sobre la mesa y la gente está cansada.', [
-        { k: 'no', t: 'Cierran con tres', f: {} },
+        { k: 'no', t: 'Cierran con lo que ya está', f: {} },
         ...quedan.slice(0, 3).map(p => ({ k: p, t: 'Un día más para sumar: ' + COMPROMISOS[p].n.toLowerCase(), f: { D: -1 } }))
       ]);
       if (k !== 'no') s.pactos.push(k);
@@ -541,11 +589,12 @@ export async function historia(g) {
 
     /* ---------- 5. CUMPLIMIENTO ---------- */
     mesaAbierta = false;
-    await g.fase(5, 'Cumplimiento', 'La foto ya pasó. Ahora se sabe si el acuerdo era de verdad.');
     s.firmado = true;
+    await g.fase(5, 'Cumplimiento', 'La foto ya pasó. Ahora se sabe si el acuerdo era de verdad.');
     g.mundo({ hora: 'dia', mesa: 0, gente: .05, bloqueo: 0, agua: .45, verde: .45 });
     g.cam('general');
     await nar('Tres meses después. Otros casos llenan tu agenda.');
+    if (!s.fl.aclarado) await nar('Por fin llegó el análisis del agua: nunca hubo veneno. Nadie supo quién grabó el audio.');
     s.seg = await g.varios('seguimiento', 'Tienes tiempo para verificar dos compromisos en persona. ¿Cuáles?', s.pactos, 2, COMPROMISOS);
     if (s.fl.detalle) await nar('Lo que no visitas también avanza: cada compromiso tiene un nombre y una fecha al lado.');
     else await nar('De lo que no visitas, nadie sabe nada. El acta no dice quién debía hacerlo.');
@@ -560,7 +609,7 @@ export async function historia(g) {
     ]);
     if (k !== 'esp') {
       s.buenas++;
-      s.log.push({ id: 'atraso', p: 3, h: 'Volviste cuando el compromiso se atrasó', e: 'La demora se conversó antes de volverse un reclamo.', a: 'Esperar en silencio habría repetido la historia del acta antigua.' });
+      s.log.push({ id: 'atraso', bien: true, p: 3, h: 'Volviste cuando el compromiso se atrasó', e: 'La demora se conversó antes de volverse un reclamo.', a: 'Esperar en silencio habría repetido la historia del acta antigua.' });
       await di('fid', s.fl.detalle ? 'Tiene razón, mi nombre está ahí. El cemento sale el lunes.' : 'El acta no dice cuándo... pero voy a ver qué consigo.', 'normal');
     } else await di('wil', 'Tres meses. Igualito que la otra acta.', 'mal');
 
@@ -582,7 +631,7 @@ export async function historia(g) {
       ]);
       if (k === 'jun') {
         s.buenas++;
-        s.log.push({ id: 'noche', p: 3, h: 'Fueron juntos a comprobar el rumor', e: 'Vieron con sus ojos una prueba de mantenimiento, y el rumor murió esa noche.', a: 'Repetir la versión de una parte habría roto lo que costó meses construir.' });
+        s.log.push({ id: 'noche', bien: true, p: 3, h: 'Fueron juntos a comprobar el rumor', e: 'Vieron con sus ojos una prueba de mantenimiento, y el rumor murió esa noche.', a: 'Repetir la versión de una parte habría roto lo que costó meses construir.' });
         await nar('Era una prueba de mantenimiento. Duró una hora. Renata la muestra en el cuaderno; Wilmer le toma foto.');
       } else await nar('Era solo una prueba de mantenimiento, pero eso ya nadie lo cree.');
     }
@@ -593,12 +642,34 @@ export async function historia(g) {
     const causas = s.cumplidos.filter(p => COMPROMISOS[p].causa).length;
     const v = Object.values(s.c), prom = v.reduce((a, b) => a + b, 0) / v.length;
     const min = Math.min(s.c.eul, s.c.wil, s.c.ren);
-    if (causas === 3 && s.fl.detalle && s.buenas >= 1 && prom >= 50 && min >= 38 && s.fallas < 2 && !s.fl.oculta && s.T < 60) s.final = 'cumplido';
-    else if (s.fl.oculta || s.T >= 60 || causas === 0 || (!s.fl.detalle && s.buenas < 2) || min < 18) s.final = 'reactivacion';
-    else s.final = 'latente';
+    const sinDetalle = !s.fl.detalle && s.buenas < 2, flojo = Object.keys(GENTE).filter(q => ['eul', 'wil', 'ren'].includes(q)).sort((a, b) => s.c[a] - s.c[b])[0];
+    const y = (si, t) => { if (si) s.porque.push(t); };
+    if (causas === 3 && s.fl.detalle && s.buenas >= 1 && prom >= 50 && min >= 38 && s.fallas < 2 && !s.fl.oculta && s.T < 60) {
+      s.final = 'cumplido';
+      y(1, 'La mesa habló de las tres causas de la falta de agua, y cada una tuvo su compromiso.');
+      y(1, 'Cada compromiso tuvo responsable y fecha, y volviste a ver si se cumplía.');
+    } else if (s.fl.oculta || s.T >= 60 || causas === 0 || sinDetalle || min < 18) {
+      s.final = 'reactivacion';
+      y(s.fl.oculta, 'Sabías lo del bombeo y no lo dijiste en la mesa. Cuando se descubrió, dejaron de creerte.');
+      y(causas === 0, 'Ningún compromiso cumplido atendía las causas de la falta de agua.');
+      y(sinDetalle, 'El acta se firmó sin responsables ni fechas, y casi nadie la empujó después.');
+      y(min < 18, `${GENTE[flojo].n} dejó de creer en el proceso, y sin su parte no había acuerdo que durara.`);
+      y(s.T >= 60, 'La tensión siguió muy alta después de la firma. Cualquier chispa bastaba.');
+      if (s.cumplidos.length === s.pactos.length) s.texto = 'Las banderas volvieron a la vía. Lo firmado avanzaba, pero la confianza ya estaba rota.';
+    } else {
+      s.final = 'latente';
+      const C = { turnos: ['lluvia', 'No supiste que llovió menos, así que nadie propuso turnos de riego.', 'Se supo que llovió menos, pero no se acordó cómo repartir el agua.'], canal: ['grietas', 'No supiste que el canal tenía grietas, así que nadie propuso repararlo.', 'Sabías de las grietas del canal, pero no se acordó repararlo.'], bombeo: ['bombeo', 'No supiste que la mina cambió su bombeo, así que nadie propuso regularlo.', 'Se supo lo del bombeo, pero no se acordó regularlo.'] };
+      for (const p in C) if (!s.cumplidos.includes(p)) y(1, s.pactos.includes(p) ? `Se firmó, pero quedó en papel: ${COMPROMISOS[p].n.toLowerCase()}.` : C[p][tiene(C[p][0]) ? 2 : 1]);
+      y(s.fallas >= 2, 'El día de la protesta hubo errores que la comunidad no olvidó.');
+      y(!s.fl.detalle, 'El acta se firmó sin responsables ni fechas.');
+      y(s.buenas < 1, 'Después de la firma, faltó volver a tiempo cuando algo se atrasó.');
+      y(min < 38, `${GENTE[flojo].n} cumplió, pero no terminó de confiar.`);
+      y(prom < 50, 'Llegaste al final con poca confianza de casi todos.');
+    }
   } catch (e) {
     if (!(e instanceof Estallido)) throw e;
     s.final = 'crisis';
+    s.porque.push(s.causa === 'tiempo' ? 'Se acabaron los días y todavía no había un acuerdo firmado.' : s.fallas >= 3 ? 'El día de la protesta se juntaron tres errores, y la gente sintió que nadie la cuidaba.' : 'La tensión llegó al límite antes de que hubiera un acuerdo.');
   }
 
   /* ---------- FINALES ---------- */
@@ -608,7 +679,7 @@ export async function historia(g) {
     g.cam('chacras');
     await nar('Un año después. El agua corre por el canal reparado.');
     await di('eul', 'Sembramos todo. No fue la mina, ni fuimos nosotros, ni fue la lluvia. Fue todo junto, y así se arregló.', 'bien');
-    await di('wil', 'Yo mido el agua los martes. Si algo cambia, somos los primeros en saberlo.', 'bien');
+    await di('wil', s.cumplidos.includes('veedores') ? 'Yo mido el agua los martes. Si algo cambia, somos los primeros en saberlo.' : 'Ahora, cuando la mina cambia algo, nos avisa antes. Eso nunca había pasado.', 'bien');
   } else if (s.final === 'latente') {
     g.mundo({ hora: 'dia', agua: .5, verde: .5, niebla: 1, bloqueo: 0, gente: .1, mesa: 0, calma: .5 });
     g.cam('general');
@@ -620,7 +691,7 @@ export async function historia(g) {
     g.mundo({ hora: 'tarde', agua: .2, verde: .2, bloqueo: .7, gente: .9, mesa: 0, tension: .8 });
     g.cam('via');
     await nar('Un año después, las banderas están otra vez en la vía.');
-    await di('wil', 'Primero un acta. Después, otra. ¿Para qué quieren la tercera?', 'mal');
+    await di('wil', s.fl.oculta ? 'Arreglaron algunas cosas, sí. ¿Y qué más nos están callando?' : 'Primero un acta. Después, otra. ¿Para qué quieren la tercera?', 'mal');
     await di('ren', 'Yo también creí que esta vez iba a funcionar.', 'mal');
   } else {
     g.mundo({ hora: 'noche', agua: .1, verde: .15, bloqueo: 1, gente: 1, mesa: 0, policia: 1, humo: .5, tension: 1 });

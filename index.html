@@ -33,8 +33,11 @@ h1,h2,h3,p{margin:0}
 #caras{display:flex;gap:7px;margin-inline:auto}
 .cara{position:relative;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--c,#5fd6c9) calc(var(--v)*1%),#24163ac0 0);display:grid;place-items:center;transition:transform .3s}
 .cara img{width:40px;height:40px;border-radius:50%;display:block}
-.cara.on{transform:scale(1.16)}
-.cara em{position:absolute;top:100%;left:50%;translate:-50% 2px;font:800 15px/1 'Hanken Grotesk',sans-serif;padding:4px 7px;border-radius:9px;background:#fff;color:var(--agua);animation:flota 2s forwards;white-space:nowrap}
+.cara span{position:absolute;top:100%;left:50%;translate:-50% 2px;font-size:13px;font-weight:700;line-height:1.3;color:#fff;padding:0 5px;border-radius:7px;background:#24163ab8}
+.cara.on span{background:var(--rosa)}
+.cara.on img{outline:3px solid #fff}
+#estado.sindias>:is(span:first-child,#dias){display:none}
+.cara em{position:absolute;top:100%;left:50%;z-index:1;translate:-50% 0;font:800 17px/1 'Hanken Grotesk',sans-serif;padding:4px 7px;border-radius:9px;background:#fff;color:var(--agua);animation:flota 2s forwards;white-space:nowrap}
 .cara em.m{color:var(--rosa)}
 @keyframes flota{0%{opacity:0;transform:translateY(-8px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(6px)}}
 #ops{display:flex;gap:8px}
@@ -58,6 +61,13 @@ h1,h2,h3,p{margin:0}
 .nar #sigue{color:#ffb3cf}
 .pre #sigue{display:none}
 #sigue.v{visibility:visible}
+#panel.largo{max-height:calc(100dvh - 158px - var(--t) - var(--b));overflow-y:auto;scrollbar-width:thin}
+.falto{background:#24163af0;color:#fff;border-radius:14px;padding:11px 15px;font-size:15px;line-height:1.35}
+#halo{position:fixed;z-index:4;border-radius:18px;box-shadow:0 0 0 4px #ffd23f,0 0 0 200vmax #24163a99;pointer-events:none}
+#guia{position:fixed;z-index:5;width:min(330px,calc(100vw - 28px));background:#fff;border-radius:18px;padding:17px 18px 16px;box-shadow:0 14px 40px #10092070}
+#guia strong{font-size:19px;font-weight:800;line-height:1.2}
+#guia p{margin:6px 0 13px}
+#guiaOk{background:var(--rosa);color:#fff;font-weight:800;border-radius:12px;padding:11px 20px;min-height:46px}
 #sigue::after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:-45deg}
 #lista{display:grid;gap:8px}
 .op{background:var(--papel);border-radius:14px;padding:12px 15px;min-height:50px;font-weight:600;line-height:1.3;display:flex;gap:12px;align-items:center;width:100%;box-shadow:0 6px 18px #10092040;transition:transform .15s,background .15s,color .15s}
@@ -71,11 +81,12 @@ h1,h2,h3,p{margin:0}
 .dia{flex:none;font-size:14px;font-weight:800;color:var(--rosa)}
 .op.sel{background:var(--agua);color:#fff}
 .op.sel .dia{color:#fff}
-.op[disabled]{opacity:.55;cursor:default}
-#confirma{background:var(--rosa);color:#fff;justify-content:center;font-weight:800}
-#reloj{display:none;background:#24163af0;color:#fff;border-radius:12px;padding:8px 14px 10px;font-size:15px;font-weight:700}
+.op[disabled]{opacity:1;background:#8d7391;color:#fff;cursor:default}
+#confirma{position:sticky;bottom:0;background:var(--rosa);color:#fff;justify-content:center;font-weight:800}
+#reloj{display:none;width:100%;background:#24163af0;color:#fff;border-radius:12px;padding:8px 14px 10px;font-size:15px;font-weight:700}
 .clase #reloj.v{display:block}
-#reloj i{display:block;height:6px;border-radius:3px;background:#ffd23f;margin-top:6px;transform-origin:left}
+#pausa{float:right;color:#ffd23f}
+#reloj i{transition:transform .9s linear;display:block;height:6px;border-radius:3px;background:#ffd23f;margin-top:6px;transform-origin:left}
 
 /* lugares en la maqueta */
 .pin{position:fixed;left:0;top:0;z-index:1;width:48px;height:48px;margin:-48px 0 0 -24px;color:#fff}
@@ -89,13 +100,13 @@ h1,h2,h3,p{margin:0}
 #fase p{font-size:20px;max-width:32ch;justify-self:center}
 
 /* pista nueva y avisos */
-#aviso{position:fixed;z-index:4;top:calc(86px + var(--t));left:50%;translate:-50% 0;background:#ffd23f;border-radius:14px;padding:11px 17px;width:max-content;max-width:min(400px,calc(100vw - 32px));box-shadow:0 10px 30px #10092060;animation:entra .4s}
+#aviso{position:fixed;z-index:4;top:calc(100px + var(--t));left:50%;translate:-50% 0;background:#ffd23f;border-radius:14px;padding:11px 17px;width:max-content;max-width:min(400px,calc(100vw - 32px));box-shadow:0 10px 30px #10092060;animation:entra .4s}
 #aviso strong{font-weight:800;display:block}
 
 /* portada */
 #portada{position:fixed;inset:0;z-index:6;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:calc(28px + var(--t)) clamp(20px,5vw,72px) calc(32px + var(--b));background:linear-gradient(75deg,#24163af2 0,#24163ab0 34%,#24163a00 64%)}
-#portada h1{font:400 clamp(44px,8.2vw,108px)/.92 var(--titulo);max-width:7ch;text-wrap:balance}
-#portada>p{font-size:clamp(18px,2vw,22px);max-width:31ch;font-weight:600}
+#portada h1{font:400 clamp(40px,min(8.2vw,12.5vh),108px)/.92 var(--titulo);max-width:7ch;text-wrap:balance}
+#portada>p{font-size:clamp(17px,min(2vw,2.7vh),22px);max-width:44ch;font-weight:600}
 .fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .boton{background:var(--rosa);color:#fff;border-radius:14px;padding:14px 26px;font-weight:800;font-size:19px;min-height:54px}
 .boton.b{background:#fff;color:var(--tinta)}
@@ -107,13 +118,28 @@ fieldset input{position:absolute;opacity:0;inset:0}
 fieldset span{display:block;padding:10px 16px;border-radius:11px;font-weight:700;font-size:16px;min-height:44px}
 fieldset input:checked+span{background:#fff;color:var(--tinta)}
 fieldset input:focus-visible+span{outline:3px solid #ffd23f}
-#nota{font-size:14px;opacity:.85;max-width:52ch}
+#docentes{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;align-self:flex-start}
+#portada>#nota{font-size:14px;opacity:.85;max-width:64ch}
 
 /* cuadros */
 dialog{border:0;border-radius:22px;padding:22px;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 40px);color:var(--tinta);background:#fff;overflow:auto}
 dialog::backdrop{background:#24163aa8}
 dialog h2{font:400 26px/1.1 var(--titulo);margin-bottom:14px}
 dialog .boton{width:100%;text-align:center;margin-top:16px;font-size:17px}
+dialog h3,.bita h3{font-size:18px;font-weight:800;margin:16px 0 4px}
+#guiaDocente{width:min(640px,calc(100vw - 28px))}
+#textoGuia p{margin-bottom:8px}#textoGuia li{color:var(--tinta)}
+#pestanas{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1edf6;border-radius:13px;padding:4px;margin-bottom:16px}
+#pestanas button{text-align:center;font-weight:700;font-size:16px;padding:9px 4px;border-radius:10px;min-height:44px}
+#pestanas button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.quien li{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;line-height:1.35}
+.quien img{width:56px;height:56px;border-radius:14px}
+.quien b{color:var(--agua);font-weight:800}
+.bita p{padding:9px 0;border-top:1px solid var(--linea);font-weight:700;line-height:1.35}
+.bita p span{display:block;font-weight:500;font-size:15px;color:var(--suave)}
+.motivos{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.motivos li{font-size:19px;font-weight:700;line-height:1.35;padding:14px 17px;border-radius:14px;background:#f1edf6}
+.recorrido summary{cursor:pointer;font-weight:800;color:var(--rosa);min-height:44px;display:flex;align-items:center}
 dialog ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 dialog li strong{display:block;font-weight:800}
 dialog li{color:var(--suave)}dialog li strong{color:var(--tinta)}
@@ -149,11 +175,13 @@ dialog li{color:var(--suave)}dialog li strong{color:var(--tinta)}
 @media(max-width:820px) and (orientation:portrait){
   #barra{flex-wrap:wrap}#estado{grid-template-columns:auto auto;gap:3px 14px}#caras{order:3;width:100%;justify-content:space-between;margin:0}#ops{margin-left:auto}
   #panel{left:12px;right:12px;width:auto;bottom:calc(12px + var(--b));gap:7px}.op{padding:10px 13px;font-size:16px;min-height:48px}#dicho{padding:13px 15px 11px}#dicho img{width:70px;height:70px}#dicho p{font-size:17px}.clase .op,.clase #dicho p{font-size:17px}
-  .dos{grid-template-columns:repeat(2,minmax(0,1fr))}.dos .op{align-items:flex-start;gap:9px}.dos u{width:28px;height:28px;line-height:28px}.clase .dos .op{font-size:16px}
-  #aviso{top:calc(142px + var(--t))}
+  .dos{grid-template-columns:repeat(2,minmax(0,1fr))}.dos .op{align-items:flex-start;gap:9px}.dos u{width:28px;height:28px;line-height:28px}.clase .dos .op{font-size:16px}.dos small{display:none!important}.dos .op{align-items:center}
+  #aviso{top:calc(162px + var(--t))}
   #portada{background:linear-gradient(0deg,#24163afa 0,#24163ad9 46%,#24163a00 78%);gap:14px}
   #cierre{inset:36% 0 0;width:auto;border-radius:24px 24px 0 0;animation-name:entra}#cierre header{padding:24px 20px 20px}#cierre section{padding:22px 20px 2px}#cierre .pie{padding:22px 20px calc(26px + var(--b))}.finales{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-height:700px) and (orientation:portrait){#portada{gap:9px;padding-top:14px;padding-bottom:16px}#portada h1{font-size:36px}#portada>p{font-size:16px;line-height:1.35}#portada>#nota{font-size:13px}}
+@media(max-height:690px) and (orientation:landscape){#portada h1{max-width:none;font-size:clamp(40px,6vw,72px)}#portada{gap:14px;padding-bottom:20px}}
 @media(max-height:520px) and (orientation:landscape){
   #barra{padding-top:8px}.cara{width:38px;height:38px}.cara img{width:32px;height:32px}.redondo{width:44px;height:44px}#estado{padding:6px 10px;font-size:13px}
   #panel{width:50vw;bottom:8px;gap:5px;max-height:calc(100dvh - 62px);overflow-y:auto;padding-top:26px}#dicho{padding:10px 14px 8px}#dicho p{font-size:16px;min-height:0;margin-top:5px}#dicho img{width:58px;height:58px;margin-top:-22px}.op{padding:7px 12px;font-size:15px;min-height:44px}
@@ -172,7 +200,7 @@ dialog li{color:var(--suave)}dialog li strong{color:var(--tinta)}
   </div>
   <div id="caras"></div>
   <div id="ops">
-    <button class="redondo" id="bLibreta" aria-label="Libreta de pistas"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><sup id="np" hidden></sup></button>
+    <button class="redondo" id="bLibreta" aria-label="Libreta: personas, pistas y decisiones"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><sup id="np" hidden></sup></button>
     <button class="redondo" id="bAjustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </div>
 </div>
@@ -180,32 +208,56 @@ dialog li{color:var(--suave)}dialog li strong{color:var(--tinta)}
 <div id="pines"></div>
 
 <div id="panel" hidden>
-  <div id="reloj">Conversen y levanten la mano: <span id="seg"></span><i></i></div>
+  <button id="reloj">Conversen y levanten la mano: <span id="seg"></span><span id="pausa"></span><i></i></button>
   <button id="dicho"><img alt=""><strong></strong><small></small><p></p><span id="sigue">Seguir</span></button>
   <div id="lista"></div>
 </div>
 
 <div id="fase" hidden><h2></h2><p></p></div>
 <div id="aviso" role="status" hidden></div>
+<div id="halo" hidden></div>
+<div id="guia" role="dialog" aria-label="Ayuda" hidden><strong></strong><p></p><button id="guiaOk">Entendido</button></div>
 
 <main id="portada">
   <h1>Antes del estallido</h1>
-  <p>Falta agua en Ankaruma. Tienes diez días, ninguna orden que dar y seis personas que todavía no confían en ti.</p>
+  <p>Gestionas conflictos sociales en la Defensoría del Pueblo. En Ankaruma falta agua y la gente va a cerrar la vía. Tienes diez días para escuchar, comprobar y ayudarlos a dialogar. No puedes dar órdenes.</p>
   <div class="fila">
     <fieldset aria-label="Cómo quieres que te llamen"><label><input type="radio" name="gen" id="genA" value="a" checked><span>Comisionada</span></label><label><input type="radio" name="gen" id="genO" value="o"><span>Comisionado</span></label></fieldset>
     <fieldset aria-label="Modo de juego"><label><input type="radio" name="modo" id="modoS" value="solo" checked><span>Jugar solo</span></label><label><input type="radio" name="modo" id="modoC" value="clase"><span>En clase</span></label></fieldset>
   </div>
   <div class="fila"><button class="boton" id="empezar" disabled>Armando la maqueta…</button><button class="boton b" id="continuar" hidden>Continuar partida</button></div>
+  <button id="docentes">Guía para docentes</button>
   <p id="nota">Entre 15 y 20 minutos, cuatro finales. Mejor con sonido. Los lugares, las personas y la empresa son inventados. Prototipo educativo: no es un producto oficial de la Defensoría del Pueblo.</p>
 </main>
 
-<dialog id="libreta"><h2>Lo que sabes</h2><ul></ul><button class="boton" data-cierra>Volver al caso</button></dialog>
+<dialog id="libreta"><h2>Tu libreta</h2><div id="pestanas"><button data-h="gente">Personas</button><button data-h="pistas">Pistas</button><button data-h="decisiones">Decisiones</button></div><div id="hoja"></div><button class="boton" data-cierra>Volver al caso</button></dialog>
 <dialog id="ajustes"><h2>Ajustes</h2>
   <button class="aj" id="aSon">Sonido <span></span></button>
   <button class="aj" id="aCal">Gráficos <span></span></button>
   <button class="aj" id="aModo">Modo <span></span></button>
+  <button class="aj" id="aTiempo">Tiempo para votar <span></span></button>
   <button class="aj" id="aRei">Empezar de nuevo <span>Reiniciar</span></button>
   <button class="boton" data-cierra>Volver al caso</button></dialog>
+
+<dialog id="confirmar"><h2>¿Empezar de nuevo?</h2><p></p><button class="boton" id="siReinicia">Sí, empezar</button><button class="boton c" data-cierra>No, seguir aquí</button></dialog>
+<dialog id="guiaDocente"><div id="textoGuia">
+  <h2>Guía para docentes</h2>
+  <p><b>Objetivo.</b> Que el grupo entienda por qué crece un conflicto social, qué lo calma y qué puede hacer una institución que no da órdenes.</p>
+  <p><b>Tiempo.</b> Unos 40 minutos de juego y 15 de conversación. Si hay menos, cada grupo juega en un celular en «Jugar solo» y luego comparan finales.</p>
+  <h3>Antes de empezar</h3>
+  <p>Proyecta el juego y elige «En clase». En Ajustes puedes cambiar el tiempo para votar o quitar el reloj. Si tocas el reloj, se pausa.</p>
+  <h3>Roles</h3>
+  <p>Forma seis grupos. Cada uno cuida la mirada de una persona: Eulalia, Wilmer, Renata, Tomás, Fidel o Nelly. Antes de votar, un grupo dice en una frase qué piensa su personaje.</p>
+  <h3>Cuándo detenerse a conversar</h3>
+  <ul>
+    <li><b>El secreto de Renata.</b> ¿Se debe contar algo que te dijeron en reserva?</li>
+    <li><b>La lista de detenidos.</b> ¿Qué haces cuando la versión oficial y la de las familias no coinciden?</li>
+    <li><b>La firma del acta.</b> ¿Qué le falta a un acuerdo para que se cumpla?</li>
+  </ul>
+  <h3>Al terminar</h3>
+  <p>Lean juntos «Por qué llegaste a este final» y usen las tres preguntas. Si queda tiempo, vuelvan a la mediación y prueben otra salida.</p>
+  <p>No hay un personaje malo. Si el grupo busca uno, pregunta qué necesita cada quien.</p>
+</div><button class="boton" id="copiaGuia">Copiar guía</button><button class="boton c" data-cierra>Cerrar</button></dialog>
 
 <article id="cierre" hidden></article>
 
